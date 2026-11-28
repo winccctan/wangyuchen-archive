@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-28T00:05:47.235Z",
-  "count": 840,
-  "matched": 584,
+  "updatedAt": "2026-11-28T17:02:15.940Z",
+  "count": 841,
+  "matched": 585,
   "replays": 279,
-  "clips": 561,
+  "clips": 562,
   "targets": [
     {
       "mid": "1805448354",
@@ -98,6 +98,21 @@ window.LIVE_CUTS = {
       "up": "Chzhnh",
       "mid": "358477444",
       "collection": "合集·王语晨官方视频cut",
+      "liveId": "1331406438049583104",
+      "liveDate": "2026-11-22"
+    },
+    {
+      "bvid": "BV1jgyJzVE35",
+      "title": "【王语晨】包丝闹麻了！通通开除粉籍！",
+      "created": 1795404049,
+      "date": "2026-11-23",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/f0e64ac6bcb11a23a255ba7c5be7bfa8ac37e6d4.jpg",
+      "url": "https://www.bilibili.com/video/BV1jgyJzVE35",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
       "liveId": "1331406438049583104",
       "liveDate": "2026-11-22"
     },
