@@ -1,8 +1,80 @@
 window.PERF_CUTS = {
  "uid": 7794095795,
  "account": "GNZ48王语晨的甜橙小铺",
- "updatedAt": "2026-11-23T01:52:31.574Z",
+ "updatedAt": "2026-11-29T17:58:49.359Z",
  "cuts": [
+  {
+   "date": "2026-11-29",
+   "perf": "TEAM NIII·第三十九场《 拾忆：TEAM NIII 》",
+   "song": "After Party",
+   "mblogid": "RtFBbvwNG",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/RtFBbvwNG",
+   "h5": "https://video.weibo.com/show?fid=1034:5370689193181242",
+   "cover": "https://wx2.sinaimg.cn/orj1080/008vtemvly1ijjcb01d2yj31hc0u0add.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261129\nTEAM NIII·第三十九场《 拾忆：TEAM NIII 》\n\n《 After Party 》\n\n王语晨cut http://t.cn/AXTs1cB3 ​​​",
+   "liveId": "1331573945339285504"
+  },
+  {
+   "date": "2026-11-29",
+   "perf": "TEAM NIII·第三十九场《 拾忆：TEAM NIII 》",
+   "song": "High Light",
+   "mblogid": "RtEXCl6hI",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/RtEXCl6hI",
+   "h5": "https://video.weibo.com/show?fid=1034:5370684428451937",
+   "cover": "https://wx1.sinaimg.cn/orj1080/008vtemvly1ijjbrbj1grj31hc0u0mzp.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261129\nTEAM NIII·第三十九场《 拾忆：TEAM NIII 》\n\n《 High Light 》\n\n王语晨cut http://t.cn/AXTsbHoV ​​​",
+   "liveId": "1331573945339285504"
+  },
+  {
+   "date": "2026-11-29",
+   "perf": "TEAM NIII·第三十九场《 拾忆：TEAM NIII 》",
+   "song": "非正式告别",
+   "mblogid": "RtEKRkhWs",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/RtEKRkhWs",
+   "h5": "https://video.weibo.com/show?fid=1034:5370680330354740",
+   "cover": "https://wx4.sinaimg.cn/orj1080/008vtemvly1ijjbaeybivj31hc0u0wip.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261129\nTEAM NIII·第三十九场《 拾忆：TEAM NIII 》\n\n《 非正式告别 》\n\n王语晨cut http://t.cn/AXTFFhek ​​​",
+   "liveId": "1331573945339285504"
+  },
+  {
+   "date": "2026-11-29",
+   "perf": "TEAM NIII·第三十九场《 拾忆：TEAM NIII 》",
+   "song": "MC1",
+   "mblogid": "RtEEhoEcL",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/RtEEhoEcL",
+   "h5": "https://video.weibo.com/show?fid=1034:5370677201666093",
+   "cover": "https://wx3.sinaimg.cn/orj1080/008vtemvly1ijjawt2kbhj31hc0u041a.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261129\nTEAM NIII·第三十九场《 拾忆：TEAM NIII 》\n\nMC1“家里保留最久的一个老物件是什么”\n\n王语晨cut http://t.cn/AXTF3g5h ​​​",
+   "liveId": "1331573945339285504"
+  },
+  {
+   "date": "2026-11-27",
+   "perf": "4班《4 Future》第二场",
+   "song": "双人舞",
+   "mblogid": "Rtm7k5vaW",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/Rtm7k5vaW",
+   "h5": "https://video.weibo.com/show?fid=1034:5369963976786012",
+   "cover": "https://wx4.sinaimg.cn/orj1080/008vtemvly1ijh10d4hmij31hc0u0wh0.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261127\n4班《4 Future》第二场\n\n《双人舞》\n\n王语晨cut http://t.cn/AXT19I7E ​​​",
+   "liveId": "1331573935142932480"
+  },
+  {
+   "date": "2026-11-27",
+   "perf": "4班《4 Future》第二场",
+   "song": "MC1",
+   "mblogid": "RtlYC5Vk1",
+   "uid": 7794095795,
+   "url": "https://weibo.com/7794095795/RtlYC5Vk1",
+   "h5": "https://video.weibo.com/show?fid=1034:5369958712934451",
+   "cover": "https://wx2.sinaimg.cn/orj1080/008vtemvly1ijh0djrqadj31hc0u0tb5.jpg",
+   "text": "#王语晨[超话]# \n【GNZ48王语晨 | 公演cut】20261127\n4班《4 Future》第二场\n\nMC1：“最近突然降温有什么是第一时间想要去做的”\n\n王语晨cut http://t.cn/AXT1MXLG ​​​",
+   "liveId": "1331573935142932480"
+  },
   {
    "date": "2026-11-22",
    "perf": "《Zenith·穹顶之上》第二十九场",
