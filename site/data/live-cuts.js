@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-29T13:36:32.028Z",
-  "count": 849,
-  "matched": 586,
-  "replays": 280,
-  "clips": 569,
+  "updatedAt": "2026-11-29T22:43:43.313Z",
+  "count": 851,
+  "matched": 587,
+  "replays": 281,
+  "clips": 570,
   "targets": [
     {
       "mid": "1805448354",
@@ -16,7 +16,7 @@ window.LIVE_CUTS = {
   ],
   "progress": {
     "358477444:season:2812583": 7,
-    "358477444:season:2812580": 10,
+    "358477444:season:2812580": 11,
     "358477444:season:4752040": 11,
     "358477444:season:2812573": 2,
     "358477444:season:2840164": 2,
@@ -29,6 +29,34 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1Sq11zCEJj",
+      "title": "【王语晨】20261130 直播回放",
+      "created": 1795978319,
+      "date": "2026-11-30",
+      "titleDate": "2026-11-30",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/15ef0c7e419fb3a7defaeb282efb9cec9897a8e2.jpg",
+      "url": "https://www.bilibili.com/video/BV1Sq11zCEJj",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1333950599344754688",
+      "liveDate": "2026-11-30"
+    },
+    {
+      "bvid": "BV1wS1CzZEuK",
+      "title": "【王语晨】20261129 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1795962286,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-29",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/30627f1c609bd606e3bf73e7017f5a2ceb185e8b.jpg",
+      "url": "https://www.bilibili.com/video/BV1wS1CzZEuK",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV1SH15zWEjY",
       "title": "【王语晨】pv意浓+梦与旅人 with秦露丹（我也舍不得你啊丹丹）",
