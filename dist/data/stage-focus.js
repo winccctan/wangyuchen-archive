@@ -5,8 +5,7 @@ window.__STAGE_FOCUS__ = {
  "title": "在人间凑数的日子",
  "account": "爱在黎明前_王语晨",
  "days": [
-  "11-28",
-  "11-29"
+  "11-28"
  ],
  "count": 20,
  "minutes": 87,
