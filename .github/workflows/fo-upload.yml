@@ -42,8 +42,15 @@ jobs:
         env:
           SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
-          CK=$(curl -sS -H "x-sync-token: $SYNC_TOKEN" https://idol.wyc0518.cc/api/_secret/weibo-cookie \
-               | python3 -c "import sys,json;print(json.load(sys.stdin).get('cookie',''))")
+          # 🔴 必须带 UA：不带的话 Cloudflare 会回「Just a moment…」的挑战页（HTML），
+          #    json 解析就会炸（2026-11-29 第一次跑就栽在这）。
+          code=$(curl -sS -A "wyc-archive-ci" -H "x-sync-token: $SYNC_TOKEN" \
+                 -o /tmp/ck.json -w "%{http_code}" \
+                 https://idol.wyc0518.cc/api/_secret/weibo-cookie)
+          echo "HTTP $code"
+          head -c 300 /tmp/ck.json; echo
+          if [ "$code" != "200" ]; then echo "::error::取 Cookie HTTP $code"; exit 1; fi
+          CK=$(python3 -c "import json;print(json.load(open('/tmp/ck.json')).get('cookie',''))" || true)
           if [ -z "$CK" ]; then echo "::error::KV 里没有 WEIBO_COOKIE"; exit 1; fi
           echo "::add-mask::$CK"
           echo "WEIBO_COOKIE=$CK" >> "$GITHUB_ENV"
