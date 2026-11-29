@@ -1678,7 +1678,7 @@ async function handleFoVideo(request, env, key) {
   if (!head) return new Response('not found', { status: 404 });
   const size = head.size;
   const h = new Headers();
-  h.set('content-type', 'video/mp4');
+  h.set('content-type', key.endsWith('.jpg') ? 'image/jpeg' : 'video/mp4');
   h.set('accept-ranges', 'bytes');
   h.set('etag', head.httpEtag);
   h.set('cache-control', 'public, max-age=31536000, immutable');
@@ -1723,7 +1723,21 @@ async function handleApi(url, request, env, ctx) {
   // worker 只做只读代理；必须实现 Range（视频拖进度条没有 206 会直接播不动）。
   if (p.startsWith('/api/fo/')) {
     const key = decodeURIComponent(p.slice('/api/fo/'.length));
-    if (!/^stage-fo\/[A-Za-z0-9._-]+\.mp4$/.test(key)) return json({ error: 'bad key' }, 400);
+    // 上传：站长本机用 curl PUT（sync token / 仓库 PAT 鉴权）。只在没有 CI 凭证时手工补片用。
+    if (request.method === 'PUT') {
+      if (!(await isSyncAuthorized(request, env) || await isGhAuthorized(request, env))) {
+        return json({ error: 'forbidden: sync token required' }, 403);
+      }
+      if (!/^stage-fo\/[A-Za-z0-9._-]+\.(mp4|jpg)$/.test(key)) return json({ error: 'bad key' }, 400);
+      const ct = key.endsWith('.jpg') ? 'image/jpeg' : 'video/mp4';
+      try {
+        await env.ARC.put(key, request.body, { httpMetadata: { contentType: ct } });
+      } catch (e) {
+        return json({ error: 'put failed: ' + String((e && e.message) || e) }, 500);
+      }
+      return json({ ok: true, key });
+    }
+    if (!/^stage-fo\/[A-Za-z0-9._-]+\.(mp4|jpg)$/.test(key)) return json({ error: 'bad key' }, 400);
     return handleFoVideo(request, env, key);
   }
   // ---- 手机通知（Web Push）----
