@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-28T17:02:15.940Z",
-  "count": 841,
-  "matched": 585,
-  "replays": 279,
-  "clips": 562,
+  "updatedAt": "2026-11-29T01:23:13.321Z",
+  "count": 846,
+  "matched": 586,
+  "replays": 280,
+  "clips": 566,
   "targets": [
     {
       "mid": "1805448354",
@@ -25,9 +25,77 @@ window.LIVE_CUTS = {
     "358477444:season:6805043": 2,
     "358477444:season:2812669": 2,
     "1805448354:space": 3,
-    "358477444:space": 12
+    "358477444:space": 12,
+    "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1Wx1gzNET9",
+      "title": "【王语晨】20261129 直播回放",
+      "created": 1795897729,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-29",
+      "kind": "replay",
+      "cover": "http://i1.hdslb.com/bfs/archive/3605fae1cde54c6fb8a63a24c0f24b8985dedd82.jpg",
+      "url": "https://www.bilibili.com/video/BV1Wx1gzNET9",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1333617363011833856",
+      "liveDate": "2026-11-29"
+    },
+    {
+      "bvid": "BV1m71gz6ExR",
+      "title": "【王语晨】剧情pv+漫（20261128 GNZ48 王语晨《在人间凑数的日子》2025年度MVP定制公演）",
+      "created": 1795896465,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-28",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/86ee0bc2f6fb1b7ffdc1f3bc3526d1a29015f63d.jpg",
+      "url": "https://www.bilibili.com/video/BV1m71gz6ExR",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1511gzHEWg",
+      "title": "【王语晨】mc1:用抽到的词语安利王语晨或今天的公演（20261128 GNZ48 王语晨《在人间凑数的日子》2025年度MVP定制公演）",
+      "created": 1795894410,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-28",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/79dde94fd531d7b967fb9dabb374ede776fb5ec5.jpg",
+      "url": "https://www.bilibili.com/video/BV1511gzHEWg",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1Ee1gzfEUb",
+      "title": "【王语晨】王牌登场（20261128 GNZ48 王语晨《在人间凑数的日子》2025年度MVP定制公演）",
+      "created": 1795893685,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-28",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/622c4757ed6f0dc8c745407fb5a6110cc8fdcc9a.jpg",
+      "url": "https://www.bilibili.com/video/BV1Ee1gzfEUb",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV17z1gzxEwN",
+      "title": "【王语晨】开场须知（20261128 GNZ48 王语晨《在人间凑数的日子》2025年度MVP定制公演-开场须知）",
+      "created": 1795891461,
+      "date": "2026-11-29",
+      "titleDate": "2026-11-28",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/ce88053811d73f5b76812e4d730d02c365114fd3.jpg",
+      "url": "https://www.bilibili.com/video/BV17z1gzxEwN",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1i814ziE6x",
       "title": "【王语晨】20261127 直播回放",
