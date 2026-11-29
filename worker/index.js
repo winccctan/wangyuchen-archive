@@ -1660,13 +1660,46 @@ async function isGhAuthorized(request, env) {
   } catch (_) { return false; }
 }
 
+/** 从流的 start 处开始，只吐 len 字节。用于「缓存里有整条视频，但客户端只要一段」。
+ *  注意 pull 里跳过字节时不能 enqueue 空块，直接 return 让运行时再调一次。 */
+function foSliceStream(stream, start, len) {
+  let skipped = 0, sent = 0;
+  const reader = stream.getReader();
+  return new ReadableStream({
+    async pull(ctrl) {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) { ctrl.close(); return; }
+        let chunk = value;
+        if (skipped < start) {
+          const need = start - skipped;
+          if (chunk.byteLength <= need) { skipped += chunk.byteLength; continue; }
+          chunk = chunk.subarray(need);
+          skipped = start;
+        }
+        if (sent + chunk.byteLength > len) chunk = chunk.subarray(0, len - sent);
+        sent += chunk.byteLength;
+        ctrl.enqueue(chunk);
+        if (sent >= len) { try { await reader.cancel(); } catch (_) { } ctrl.close(); }
+        return;
+      }
+    },
+    cancel(reason) { try { reader.cancel(reason); } catch (_) { } }
+  });
+}
+
 /** 全景 FO 视频：从 R2（binding ARC，桶 all48-arc）按 stage-fo/ 前缀直出。
  *  要点：
  *   ① 必须支持 Range → 206，否则 Safari/Chrome 拖进度条会整段重下或直接不播；
  *   ② 文件名带 -720 / 序号，内容不会再改，用 immutable 长缓存（换视频就换文件名）；
- *   ③ HEAD 也要答（部分播放器先探大小）。
+ *   ③ HEAD 也要答（部分播放器先探大小）；
+ *   ④ 边缘缓存（2026-11-29 加）：R2 是单区域存储，国内回源实测 13.5 秒才出首帧
+ *      （同体积站内静态文件只要 5.4 秒）。播放器首次加载一定是 `Range: bytes=0-`，
+ *      所以把「整条」响应写进 caches.default，同一个 PoP 上第一个之后全部秒开。
+ *      ⚠️ 缓存键只按对象 key、**不带 Range**：一条视频只存一份完整副本（200），
+ *      跳进度条的 Range 请求从缓存里自己切片。缓存里绝不能放 206（存不进去也会被当脏数据）。
  */
-async function handleFoVideo(request, env, key) {
+async function handleFoVideo(request, env, key, ctx) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   }
@@ -1684,11 +1717,13 @@ async function handleFoVideo(request, env, key) {
   h.set('cache-control', 'public, max-age=31536000, immutable');
   h.set('access-control-allow-origin', '*');
 
-  const range = request.headers.get('range') || '';
-  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  // ---- 解析 Range ----
+  const range = (request.headers.get('range') || '').trim();
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+  let start = null, end = null;
   if (m && (m[1] || m[2])) {
-    let start = m[1] ? Number(m[1]) : null;
-    let end = m[2] ? Number(m[2]) : null;
+    start = m[1] ? Number(m[1]) : null;
+    end = m[2] ? Number(m[2]) : null;
     if (start === null) {           // bytes=-500 → 末尾 500 字节
       const tail = Math.min(Number(end) || 0, size);
       start = size - tail;
@@ -1699,20 +1734,70 @@ async function handleFoVideo(request, env, key) {
     if (!(start >= 0) || start > end || start >= size) {
       return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
     }
-    const len = end - start + 1;
-    h.set('content-range', `bytes ${start}-${end}/${size}`);
-    h.set('content-length', String(len));
-    if (request.method === 'HEAD') return new Response(null, { status: 206, headers: h });
-    const part = await bucket.get(key, { range: { offset: start, length: len } });
-    if (!part || !part.body) return new Response('range read failed', { status: 500 });
-    return new Response(part.body, { status: 206, headers: h });
+  }
+  // 「整条」= 没带 Range，或者 Range 恰好覆盖整个对象（Chrome 首次加载就是 bytes=0-）。
+  // 这两种一律答 200 + 全长：RFC 允许忽略 Range，而且只有 200 能进 Cache API。
+  const whole = start === null || (start === 0 && end === size - 1);
+
+  if (request.method === 'HEAD') {
+    if (start !== null && !whole) {        // HEAD 也带 Range 的话如实答 206（个别播放器先探一段）
+      h.set('content-range', `bytes ${start}-${end}/${size}`);
+      h.set('content-length', String(end - start + 1));
+      return new Response(null, { status: 206, headers: h });
+    }
+    h.set('content-length', String(size));
+    return new Response(null, { status: 200, headers: h });
   }
 
-  h.set('content-length', String(size));
-  if (request.method === 'HEAD') return new Response(null, { status: 200, headers: h });
-  const obj = await bucket.get(key);
-  if (!obj || !obj.body) return new Response('not found', { status: 404 });
-  return new Response(obj.body, { status: 200, headers: h });
+  const cacheKey = 'https://wyc-fo-cache.local/' + key;
+  const cache = (() => { try { return caches.default; } catch (_) { return null; } })();
+
+  if (whole) {
+    if (cache) {
+      try {
+        const hit = await cache.match(cacheKey);
+        if (hit) {
+          // 边缘直出。x-fo-cache 是排查用的标记：命中才算真缓存（缓存里的副本不带这个头）
+          const hh = new Headers(hit.headers);
+          hh.set('x-fo-cache', 'hit');
+          return new Response(hit.body, { status: 200, headers: hh });
+        }
+      } catch (_) { /* 读缓存失败就当没命中，回源去 */ }
+    }
+    const obj = await bucket.get(key);
+    if (!obj || !obj.body) return new Response('not found', { status: 404 });
+    h.set('content-length', String(size));
+    const res = new Response(obj.body, { status: 200, headers: h });
+    // 边下发边写缓存：clone 出去交给 waitUntil，用户不等它写完。
+    // 单条 < 120MB 才存（20 条全景 fo 最大 38MB），避免异常大文件撑爆缓存。
+    if (cache && size <= 120 * 1024 * 1024) {
+      const copy = res.clone();
+      const put = cache.put(cacheKey, copy).catch(() => { });
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(put);
+      else try { await put; } catch (_) { }
+    }
+    res.headers.set('x-fo-cache', 'miss');
+    return res;
+  }
+
+  // ---- 跳进度条：先从缓存切，缓存没有再去 R2 读那一段 ----
+  const len = end - start + 1;
+  const rh = new Headers(h);
+  rh.set('content-range', `bytes ${start}-${end}/${size}`);
+  rh.set('content-length', String(len));
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit && hit.body) {
+        rh.set('x-fo-cache', 'slice');
+        return new Response(foSliceStream(hit.body, start, len), { status: 206, headers: rh });
+      }
+    } catch (_) { /* 落到 R2 部分读 */ }
+  }
+  rh.set('x-fo-cache', 'r2');
+  const part = await bucket.get(key, { range: { offset: start, length: len } });
+  if (!part || !part.body) return new Response('range read failed', { status: 500 });
+  return new Response(part.body, { status: 206, headers: rh });
 }
 
 async function handleApi(url, request, env, ctx) {
@@ -1735,10 +1820,12 @@ async function handleApi(url, request, env, ctx) {
       } catch (e) {
         return json({ error: 'put failed: ' + String((e && e.message) || e) }, 500);
       }
+      // 换了新片要清掉旧的边缘缓存，否则同一 key 会一直吐旧内容
+      try { await caches.default.delete('https://wyc-fo-cache.local/' + key); } catch (_) { }
       return json({ ok: true, key });
     }
     if (!/^stage-fo\/[A-Za-z0-9._-]+\.(mp4|jpg)$/.test(key)) return json({ error: 'bad key' }, 400);
-    return handleFoVideo(request, env, key);
+    return handleFoVideo(request, env, key, ctx);
   }
   // ---- 手机通知（Web Push）----
   // 订阅/退订只能从本站页面发起（isSameSite 挡掉脚本）；检测/测试/密钥要 sync token。
