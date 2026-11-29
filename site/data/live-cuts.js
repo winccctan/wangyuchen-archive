@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-29T01:23:13.321Z",
-  "count": 846,
+  "updatedAt": "2026-11-29T13:36:32.028Z",
+  "count": 849,
   "matched": 586,
   "replays": 280,
-  "clips": 566,
+  "clips": 569,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,45 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1SH15zWEjY",
+      "title": "【王语晨】pv意浓+梦与旅人 with秦露丹（我也舍不得你啊丹丹）",
+      "created": 1795921796,
+      "date": "2026-11-29",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/557cd85d1a3503423ac279b1d0e05f43a6f2d793.jpg",
+      "url": "https://www.bilibili.com/video/BV1SH15zWEjY",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1q215zTE9M",
+      "title": "【王语晨】永恒曲",
+      "created": 1795917102,
+      "date": "2026-11-29",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/149112c9a3b7d28ede29f26e0c053f5b033d1414.jpg",
+      "url": "https://www.bilibili.com/video/BV1q215zTE9M",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1Zc1GzFEDV",
+      "title": "【王语晨】溪纹（穿越到了冷宫？）",
+      "created": 1795916523,
+      "date": "2026-11-29",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/33c5b5ba81d80c00f85ca40d5c00364f9f91fb2d.jpg",
+      "url": "https://www.bilibili.com/video/BV1Zc1GzFEDV",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1Wx1gzNET9",
       "title": "【王语晨】20261129 直播回放",
