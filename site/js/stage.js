@@ -1259,6 +1259,16 @@
     $('#cardPrev').addEventListener('click', function (e) { e.preventDefault(); switchMoment(-1); });
     $('#cardNext').addEventListener('click', function (e) { e.preventDefault(); switchMoment(1); });
     $('#stageFab').addEventListener('click', openWrite);   // 底部悬浮写寄语按钮
+    // 抽票根（浮层逻辑在 milestone.js，首页那条横幅已经不干这事了）
+    (function () {
+      var tb = $('#stageTicket');
+      if (!tb) return;
+      if (typeof window.WYC_MS_OPEN === 'function') {
+        tb.addEventListener('click', function () { window.WYC_MS_OPEN(); });
+      } else {
+        tb.style.display = 'none';
+      }
+    })();
     $('#stageFluff').addEventListener('click', openFluff); // 顶部花絮：打开弹窗播第一条
     // 全景 FO：入口 + 列表切换 + 一条播完自动接下一首
     if (!FOCUS.length) {

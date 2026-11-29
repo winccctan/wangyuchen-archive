@@ -647,6 +647,8 @@
     document.body.style.overflow = 'hidden';
     trk('ms:open');
   }
+  // 寄语页（stage.html）没有 .tabs，横幅不会自动建；那边用这个入口自己开浮层。
+  window.WYC_MS_OPEN = openTicket;
 
   function doDraw() {
     if (drawing) return;
@@ -868,14 +870,19 @@
     bar.type = 'button';
     bar.id = 'msBar';
     bar.className = 'ms-bar';
-    bar.setAttribute('aria-label', MS.badge + ' ' + MS.title + '，' + numText(n));
+    // 开演之后这条不再是「抽票根」的入口，而是「去看这一场」：文案换成「看全场」，
+    // 点了直接进寄语页（抽票根搬到寄语页里单独一个按钮了 —— 站长 2026-11-29）。
+    var tip = n > 0 ? numText(n) : '看全场';
+    bar.setAttribute('aria-label', MS.badge + ' ' + MS.title + '，' + tip);
     bar.innerHTML =
       '<span class="ms-badge">' + MS.badge + '</span>' +
       '<span class="ms-t">' + MS.title + '</span>' +
       '<span class="ms-sp"></span>' +
-      '<span class="ms-n">' + numText(n) + '</span>' +
+      '<span class="ms-n">' + tip + '</span>' +
       '<span class="ms-a" aria-hidden="true">\u203A</span>';
-    bar.addEventListener('click', openTicket);
+    bar.addEventListener('click', function () {
+      location.href = './stage';
+    });
     // 站长 2026-10-30：「放到 tab 上面」——条属于头部的信息，不该夹在
     // 导航和列表中间（那样会被当成列表内容的一部分，也会把首屏内容往下压）
     nav.insertAdjacentElement('beforebegin', bar);

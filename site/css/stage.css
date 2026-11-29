@@ -556,6 +556,21 @@ body.album-open .stg-toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 74p
   .stage-fab { right: 12px; padding: 11px 17px; font-size: 13px; }
 }
 
+/* 抽票根入口（2026-11-29 从首页搬过来）：描边款，压在「写寄语」上方，不抢主按钮 */
+.stage-ticket { position: absolute; right: 14px; z-index: 8;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 128px);
+  border: 1px solid rgba(255,224,170,.62); border-radius: 999px; cursor: pointer; white-space: nowrap;
+  padding: 10px 17px; font-size: 13px; font-weight: 700; color: #ffe0aa; font-family: inherit;
+  background: rgba(10,12,20,.58); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .25s, transform .25s; }
+.stage-ov.card-collapsed .stage-ticket { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.stage-ticket:active { transform: scale(.96); }
+@media (max-width: 480px) {
+  .stage-ticket { right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 124px);
+    padding: 9px 15px; font-size: 12.5px; }
+}
+
 /* ===== 背景音乐按钮（默认关闭，点击播放整首·循环）===== */
 .stage-music { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); left: 14px; z-index: 9;
   width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.3);

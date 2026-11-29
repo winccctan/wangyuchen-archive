@@ -51,6 +51,7 @@ const files = [
   'stage.html', // 舞台纪念页「在人间凑数的日子」（独立页，单独链接，不挂主页）
   'css/style.css',
   'css/stage.css',
+  'css/ticket.css', // 抽票根浮层样式（寄语页单独引，不需要整份 demo.css）
   'js/app.js',
   'js/stage.js',
   'vendor/hls.min.js',
