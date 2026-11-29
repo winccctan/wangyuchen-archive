@@ -1050,6 +1050,77 @@
     try { v.pause(); } catch (e) {}
   }
 
+  /* ---------- 全景 FO：11.28 站姐拍的七条横屏全场直拍（数据在 data/stage-focus.js） ---------- */
+  /* 为什么另做一个入口：花絮是「官方花絮/采访」三条短片，全景 FO 是整场按曲目切段的横屏直拍，
+     共 28 分钟，混在一起会把花絮那三条淹掉。这里单独一层，点开就能一条接一条顺着看完。 */
+  var FOCUS = (window.__STAGE_FOCUS__ && window.__STAGE_FOCUS__.items) || [];
+  var foIdx = 0;
+  function fmtDur(s) {
+    s = Math.max(0, Math.round(Number(s) || 0));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function renderFoList() {
+    var box = $('#foList');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < FOCUS.length; i++) {
+      var it = FOCUS[i];
+      html += '<button class="fo-item' + (i === foIdx ? ' on' : '') + '" type="button" data-fo="' + i + '">' +
+              '<b>' + (i + 1) + '. ' + (it.song || '直拍') + '</b>' +
+              '<i>' + (it.time || '') + ' · ' + fmtDur(it.dur) + '</i></button>';
+    }
+    box.innerHTML = html;
+  }
+  function setFocus(i, autoplay) {
+    var v = $('#foVideo'), it = FOCUS[i];
+    if (!v || !it) return;
+    foIdx = i;
+    if (v.getAttribute('src') !== it.src) {
+      try { v.pause(); } catch (e) {}
+      v.src = it.src;
+      if (it.poster) v.poster = it.poster;
+      try { v.load(); } catch (e) {}
+    }
+    $('#foSong').textContent = (i + 1) + '. ' + (it.song || '直拍');
+    $('#foDur').textContent = fmtDur(it.dur);
+    var a = $('#foSrc');
+    if (a) { a.href = it.link || '#'; a.style.display = it.link ? '' : 'none'; }
+    var btns = document.querySelectorAll('#foList .fo-item');
+    for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('on', Number(btns[k].getAttribute('data-fo')) === i);
+    // 选中的胶囊滚进可视区（手机上列表是横向滚动的）
+    var on = btns[i];
+    if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {} }
+    if (autoplay) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+  function openFocus(i) {
+    var m = $('#foMask');
+    if (!m) return;
+    if (!FOCUS.length) { toast('全景直拍还没到，过会儿再来'); return; }
+    var D = window.__STAGE_FOCUS__ || {};
+    var total = 0;
+    for (var k = 0; k < FOCUS.length; k++) total += Number(FOCUS[k].dur) || 0;
+    var sub = $('#foSub');
+    if (sub) {
+      sub.textContent = (D.title || '在人间凑数的日子') + ' · ' +
+                        (D.days || ['11.28']).join('—').replace(/-/g, '.') +
+                        ' · ' + FOCUS.length + ' 首 · ' + Math.round(total / 60) + ' 分钟';
+    }
+    m.hidden = false;
+    document.body.classList.add('fo-open');
+    renderFoList();
+    setFocus(typeof i === 'number' ? i : 0, true);
+  }
+  function closeFocus() {
+    var m = $('#foMask'), v = $('#foVideo');
+    if (!m) return;
+    m.hidden = true;
+    document.body.classList.remove('fo-open');
+    try { v.pause(); } catch (e) {}
+  }
+
   /* ---------- 闪卡：截当前帧 → 卡面，本机合成不上传 ---------- */
   var sparkT = 0, sparkFlipped = false;
   var RARITY = [
@@ -1189,6 +1260,22 @@
     $('#cardNext').addEventListener('click', function (e) { e.preventDefault(); switchMoment(1); });
     $('#stageFab').addEventListener('click', openWrite);   // 底部悬浮写寄语按钮
     $('#stageFluff').addEventListener('click', openFluff); // 顶部花絮：打开弹窗播第一条
+    // 全景 FO：入口 + 列表切换 + 一条播完自动接下一首
+    if (!FOCUS.length) {
+      var fbtn = $('#stageFocusBtn');
+      if (fbtn && fbtn.parentNode) fbtn.parentNode.removeChild(fbtn);
+    } else {
+      $('#stageFocusBtn').addEventListener('click', function () { openFocus(0); });
+      $('#foClose').addEventListener('click', closeFocus);
+      $('#foMask').addEventListener('click', function (e) { if (e.target === this) closeFocus(); });
+      $('#foList').addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.fo-item') : null;
+        if (b) setFocus(Number(b.getAttribute('data-fo')) || 0, true);
+      });
+      $('#foVideo').addEventListener('ended', function () {
+        if (foIdx + 1 < FOCUS.length) setFocus(foIdx + 1, true);
+      });
+    }
     $('#fluffClose').addEventListener('click', closeFluff);
     $('#fluffTabs').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.fluff-tab') : null;
@@ -1249,6 +1336,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         if (!$('#sparkMask').hidden) { closeSpark(); return; }
+        closeFocus();
         closeFluff();
         closeWrite();
         if ($('#stgShare').classList.contains('on')) { closeShare(); return; }

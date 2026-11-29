@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0d16">
 <title>在人间凑数的日子 · 舞台现场</title>
-<link rel="stylesheet" href="./css/stage.css?v=20261126s01">
+<link rel="stylesheet" href="./css/stage.css?v=20261129a01">
 </head>
 <body>
 <!-- 入场仪式：推门走进来（只首次播一次，?book=1/?screen=1 不播，JS 控制是否插入/移除） -->
@@ -26,7 +26,10 @@
   <div class="stage-bokeh" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <div class="stage-top">
-    <button class="stage-top-badge stage-fluff" id="stageFluff" type="button" aria-label="观看花絮视频">✦ 花 絮 现 场 <span class="sf-play">▶</span></button>
+    <div class="stage-top-badges">
+      <button class="stage-top-badge stage-fluff" id="stageFluff" type="button" aria-label="观看花絮视频">✦ 花 絮 现 场 <span class="sf-play">▶</span></button>
+      <button class="stage-top-badge stage-fluff stage-focus-btn" id="stageFocusBtn" type="button" aria-label="观看全景直拍">◎ 全 景 FO <span class="sf-play">▶</span></button>
+    </div>
     <span class="stage-top-title">《在人间凑数的日子》</span>
     <span class="stage-top-sub">王语晨 · 2025 年度 MVP 定制公演 · 11.28</span>
   </div>
@@ -134,6 +137,26 @@
 
 <div class="stg-toast" id="stgToast"></div>
 
+<!-- 全景 FO：11.28 站姐七条横屏全场直拍，弹窗里一条接一条看 -->
+<div class="fo-mask" id="foMask" hidden>
+  <div class="fo-box">
+    <button class="fo-x" id="foClose" type="button" aria-label="关闭">✕</button>
+    <div class="fo-hd">
+      <span class="fo-kicker">◎ 全 景 F O</span>
+      <span class="fo-sub" id="foSub">在人间凑数的日子 · 11.28</span>
+    </div>
+    <div class="fo-player">
+      <video id="foVideo" controls playsinline webkit-playsinline preload="metadata"></video>
+    </div>
+    <div class="fo-meta">
+      <span class="fo-song" id="foSong">—</span>
+      <span class="fo-dur" id="foDur"></span>
+    </div>
+    <div class="fo-list" id="foList"></div>
+    <a class="fo-src" id="foSrc" href="#" target="_blank" rel="noopener">原微博 ↗</a>
+  </div>
+</div>
+
 <!-- 花絮现场：一个入口三条本地花絮，弹窗里直接切换播放，不跳微博 -->
 <div class="fluff-mask" id="fluffMask" hidden>
   <div class="fluff-box">
@@ -181,6 +204,7 @@
 </div>
 
 <script src="./vendor/qrcode.js"></script>
-<script src="./js/stage.js?v=20261126s01"></script>
+<script src="./data/stage-focus.js?v=20261129a01"></script>
+<script src="./js/stage.js?v=20261129a01"></script>
 </body>
 </html>

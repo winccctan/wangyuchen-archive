@@ -1,0 +1,87 @@
+name: Stage FO upload
+
+# 全景 FO：把《在人间凑数的日子》20 首站姐全景直拍转 720p 上传 R2，
+# 并提交 site/data/stage-focus.js（仓库里只有几百字节的清单，视频 560MB 不进 git）。
+#
+# 为什么在 CI 跑：R2 凭证只在 GitHub Secrets 里（R2_ACCOUNT_ID / R2_ACCESS_KEY_ID /
+# R2_SECRET_ACCESS_KEY / R2_BUCKET），本机没有；顺便用 KV 里的微博 Cookie 直接抓原片。
+#
+# 手动触发：Actions → Stage FO upload → Run workflow（换歌单就改
+# scripts/stage-fo-order.json 再跑一次）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: '微博翻页数（默认 2 页 ≈ 40 条）'
+        default: '2'
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 R2 secrets
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$R2_BUCKET" ] || [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ]; then
+            echo "::error::R2 secrets 没配（R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_BUCKET）"
+            exit 1
+          fi
+          echo "桶已配置（长度 ${#R2_BUCKET}），endpoint 就绪"
+
+      - name: 取微博 Cookie（Cloudflare KV）
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          CK=$(curl -sS -H "x-sync-token: $SYNC_TOKEN" https://idol.wyc0518.cc/api/_secret/weibo-cookie \
+               | python3 -c "import sys,json;print(json.load(sys.stdin).get('cookie',''))")
+          if [ -z "$CK" ]; then echo "::error::KV 里没有 WEIBO_COOKIE"; exit 1; fi
+          echo "::add-mask::$CK"
+          echo "WEIBO_COOKIE=$CK" >> "$GITHUB_ENV"
+
+      - name: 确认 ffmpeg / aws
+        run: |
+          ffmpeg -version | head -1
+          aws --version
+
+      - name: 转码 720p → 上传 R2 → 生成清单
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          FO_TMP: /tmp/stage-fo
+        run: python3 scripts/build-stage-fo.py
+
+      - name: 提交清单（只有几百字节）
+        run: |
+          git config user.name  "wyc-bot"
+          git config user.email "bot@wyc0518.cc"
+          git add site/data/stage-focus.js
+          if git diff --cached --quiet; then echo "清单无变化，跳过提交"; exit 0; fi
+          node scripts/git-size-guard.mjs || true
+          git commit -m "全景 FO：11.28《在人间凑数的日子》20 首全景直拍（视频在 R2）"
+          git pull --rebase --autostash origin main || true
+          git push
+
+      - name: 汇总
+        run: |
+          echo "### 全景 FO 已上传" >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json,re
+          s=open('site/data/stage-focus.js',encoding='utf-8').read()
+          j=json.loads(s[s.index('{'):s.rindex(';')])
+          print(f"- {j['count']} 首，共 {j['minutes']} 分钟")
+          for it in j['items']:
+              print(f"  - {it['n']:2d}. {it['song']} ({it['dur']}s, {it.get('size','?')}MB)")
+          EOF

@@ -1660,8 +1660,72 @@ async function isGhAuthorized(request, env) {
   } catch (_) { return false; }
 }
 
+/** 全景 FO 视频：从 R2（binding ARC，桶 all48-arc）按 stage-fo/ 前缀直出。
+ *  要点：
+ *   ① 必须支持 Range → 206，否则 Safari/Chrome 拖进度条会整段重下或直接不播；
+ *   ② 文件名带 -720 / 序号，内容不会再改，用 immutable 长缓存（换视频就换文件名）；
+ *   ③ HEAD 也要答（部分播放器先探大小）。
+ */
+async function handleFoVideo(request, env, key) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+  }
+  const bucket = env && env.ARC;
+  if (!bucket || typeof bucket.get !== 'function') {
+    return new Response('R2 binding missing', { status: 503 });
+  }
+  const head = await bucket.head(key);
+  if (!head) return new Response('not found', { status: 404 });
+  const size = head.size;
+  const h = new Headers();
+  h.set('content-type', 'video/mp4');
+  h.set('accept-ranges', 'bytes');
+  h.set('etag', head.httpEtag);
+  h.set('cache-control', 'public, max-age=31536000, immutable');
+  h.set('access-control-allow-origin', '*');
+
+  const range = request.headers.get('range') || '';
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (m && (m[1] || m[2])) {
+    let start = m[1] ? Number(m[1]) : null;
+    let end = m[2] ? Number(m[2]) : null;
+    if (start === null) {           // bytes=-500 → 末尾 500 字节
+      const tail = Math.min(Number(end) || 0, size);
+      start = size - tail;
+      end = size - 1;
+    } else if (end === null || end >= size) {
+      end = size - 1;
+    }
+    if (!(start >= 0) || start > end || start >= size) {
+      return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+    }
+    const len = end - start + 1;
+    h.set('content-range', `bytes ${start}-${end}/${size}`);
+    h.set('content-length', String(len));
+    if (request.method === 'HEAD') return new Response(null, { status: 206, headers: h });
+    const part = await bucket.get(key, { range: { offset: start, length: len } });
+    if (!part || !part.body) return new Response('range read failed', { status: 500 });
+    return new Response(part.body, { status: 206, headers: h });
+  }
+
+  h.set('content-length', String(size));
+  if (request.method === 'HEAD') return new Response(null, { status: 200, headers: h });
+  const obj = await bucket.get(key);
+  if (!obj || !obj.body) return new Response('not found', { status: 404 });
+  return new Response(obj.body, { status: 200, headers: h });
+}
+
 async function handleApi(url, request, env, ctx) {
   const p = url.pathname;
+  // ---- 全景 FO 视频（R2 直出）----
+  // 为什么不进仓库：11.28 公演站姐 20 首 720p 全景直拍共 87 分钟 ≈ 560MB，
+  // 塞进 git 会让每次 clone/CF 构建都慢一大截。视频放 R2 桶的 stage-fo/ 前缀，
+  // worker 只做只读代理；必须实现 Range（视频拖进度条没有 206 会直接播不动）。
+  if (p.startsWith('/api/fo/')) {
+    const key = decodeURIComponent(p.slice('/api/fo/'.length));
+    if (!/^stage-fo\/[A-Za-z0-9._-]+\.mp4$/.test(key)) return json({ error: 'bad key' }, 400);
+    return handleFoVideo(request, env, key);
+  }
   // ---- 手机通知（Web Push）----
   // 订阅/退订只能从本站页面发起（isSameSite 挡掉脚本）；检测/测试/密钥要 sync token。
   if (p === '/api/push/subscribe' && request.method === 'POST') {

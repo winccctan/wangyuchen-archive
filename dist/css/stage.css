@@ -77,6 +77,48 @@ body {
 .stage-fluff .sf-play { font-size: 9px; color: #ffd98a; }
 .stage-fluff:active { transform: scale(.96); }
 body.book-only .stage-fluff { display: none; }
+/* 顶部两个入口并排（花絮现场 / 全景 FO） */
+.stage-top-badges { display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
+.stage-focus-btn { pointer-events: auto; font-family: inherit; cursor: pointer; }
+
+/* ===== 全景 FO 弹层：11.28 站姐横屏全场直拍，一条接一条 ===== */
+.fo-mask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(3,4,9,.95); backdrop-filter: blur(5px); }
+.fo-mask[hidden] { display: none; }
+.fo-box { position: relative; width: min(100%, 980px); display: flex; flex-direction: column; gap: 10px; }
+.fo-x { position: absolute; top: -12px; right: -12px; z-index: 2; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(8,10,18,.78);
+  color: #fff; font-size: 13px; cursor: pointer; }
+.fo-hd { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.fo-kicker { font-size: 12px; letter-spacing: 3px; color: #ffe0aa; }
+.fo-sub { font-size: 11.5px; color: rgba(255,255,255,.62); }
+.fo-player video { display: block; width: 100%; max-height: min(70vh, 620px); border-radius: 12px;
+  background: #000; box-shadow: 0 16px 60px rgba(0,0,0,.62); }
+.fo-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fo-song { font-size: 15px; font-weight: 700; color: #ffe9c6; }
+.fo-dur { font-size: 11.5px; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+.fo-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
+.fo-list::-webkit-scrollbar { display: none; }
+.fo-item { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; padding: 7px 13px;
+  border-radius: 12px; border: 1px solid rgba(255,224,170,.22); background: rgba(12,14,24,.78);
+  color: rgba(255,255,255,.86); cursor: pointer; font-family: inherit; text-align: left;
+  transition: border-color .18s, background .18s; }
+.fo-item b { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.fo-item i { font-size: 10.5px; font-style: normal; opacity: .62; white-space: nowrap; }
+.fo-item.on { border-color: rgba(255,224,170,.9); color: #3a2610;
+  background: linear-gradient(135deg,#ffe0a0,#ffb877); }
+.fo-item.on i { opacity: .72; }
+.fo-item:active { transform: scale(.97); }
+.fo-src { align-self: center; font-size: 11.5px; color: rgba(255,224,170,.72); text-decoration: none; }
+.fo-src:hover { color: #ffe0aa; }
+@media (max-width: 480px) {
+  .fo-x { top: -40px; right: 0; }
+  .fo-player video { max-height: 52vh; }
+  .fo-kicker { font-size: 11px; letter-spacing: 2px; }
+  .fo-song { font-size: 13.5px; }
+  .fo-item { padding: 6px 11px; }
+  .fo-item b { font-size: 11.5px; }
+}
 /* 花絮播放弹层 */
 .fluff-mask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
   padding: 16px; background: rgba(3,4,9,.93); backdrop-filter: blur(4px); }

@@ -138,7 +138,11 @@ const files = [
   'assets/fluff-gnz.jpg',
   // —— 2026-11-26：GNZ48 官方发的公演采访（微博 5369518362199284，71 秒），花絮弹窗第 3 条
   'assets/fluff-int-720.mp4',
-  'assets/fluff-int.jpg'
+  'assets/fluff-int.jpg',
+  // —— 2026-11-29：全景 FO（@爱在黎明前_王语晨 11.28 现场 20 首横屏全场直拍）
+  //    视频不进仓库（87 分钟 / 560MB），放 R2 的 stage-fo/，由 worker /api/fo 直出；
+  //    这里只搬那份几百字节的清单。
+  'data/stage-focus.js'
 ];
 
 // 整目录复制：口袋表情图（105 张 gif，共 ~300KB），逐个列白名单不现实

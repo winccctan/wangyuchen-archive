@@ -25,6 +25,12 @@
     // 命名如 wyc-archive-data，把它的「Namespace ID」替换到下面的 id 占位。
     { "binding": "KV", "id": "bc641d8acc654e1faa12c0afac7aec2f" }
   ],
+  // R2：全景 FO 视频（site 里只放几百字节的清单，560MB 视频放桶里，
+  // 由 worker 的 /api/fo/stage-fo/xxx.mp4 带 Range 直出）。
+  // 桶跟 fans-sync 用的是同一个（R2_BUCKET secret），这里只是给它加个绑定。
+  "r2_buckets": [
+    { "binding": "ARC", "bucket_name": "all48-arc" }
+  ],
   // D1（SQLite）：存「口袋发言」—— 全站唯一持续增长、写得最频繁的数据。
   // 免费额度 10 万写/天、500 万读/天，是 KV（1000 写/天）的 100 倍。
   // 其余数据（live / performances / social / perf-cuts / live-cuts / index）仍留 KV：它们变化慢，每天只写 ~100 次。
