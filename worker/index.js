@@ -1827,6 +1827,38 @@ async function handleApi(url, request, env, ctx) {
     if (!/^stage-fo\/[A-Za-z0-9._-]+\.(mp4|jpg)$/.test(key)) return json({ error: 'bad key' }, 400);
     return handleFoVideo(request, env, key, ctx);
   }
+  // ---- 运维：把某条 fo 预热进边缘缓存 ----
+  // 值不值得：客户端回源要 13 秒（R2 单区域 + 跨境链路），机房内网 R2 → 缓存只要一两秒。
+  // 上传完新片子就挨个 warm 一遍，粉丝点开就是秒开。一次一个 key，批量由脚本循环。
+  // ⚠️ 预热只对**当前这个 PoP** 有效，别的地区第一次仍然是冷的。
+  if (p === '/api/_fo/warm' && request.method === 'POST') {
+    if (!(await isSyncAuthorized(request, env) || await isGhAuthorized(request, env))) {
+      return json({ error: 'forbidden: sync token required' }, 403);
+    }
+    const key = url.searchParams.get('key') || '';
+    if (!/^stage-fo\/[A-Za-z0-9._-]+\.(mp4|jpg)$/.test(key)) return json({ error: 'bad key' }, 400);
+    const bucket = env && env.ARC;
+    if (!bucket || typeof bucket.get !== 'function') return json({ error: 'R2 binding missing' }, 503);
+    const head = await bucket.head(key);
+    if (!head) return json({ error: 'not found' }, 404);
+    const obj = await bucket.get(key);
+    if (!obj || !obj.body) return json({ error: 'read failed' }, 500);
+    const h = new Headers();
+    h.set('content-type', key.endsWith('.jpg') ? 'image/jpeg' : 'video/mp4');
+    h.set('accept-ranges', 'bytes');
+    h.set('etag', head.httpEtag);
+    h.set('cache-control', 'public, max-age=31536000, immutable');
+    h.set('access-control-allow-origin', '*');
+    h.set('content-length', String(head.size));
+    // 存进去的形状必须和 handleFoVideo 自己存的那一份完全一致（同 key、200、同样的头），
+    // 否则现场命中后 Range 切片会拿到一份对不上的副本。
+    try {
+      await caches.default.put('https://wyc-fo-cache.local/' + key, new Response(obj.body, { status: 200, headers: h }));
+    } catch (e) {
+      return json({ error: 'warm failed: ' + String((e && e.message) || e) }, 500);
+    }
+    return json({ ok: true, key, size: head.size });
+  }
   // ---- 手机通知（Web Push）----
   // 订阅/退订只能从本站页面发起（isSameSite 挡掉脚本）；检测/测试/密钥要 sync token。
   if (p === '/api/push/subscribe' && request.method === 'POST') {
