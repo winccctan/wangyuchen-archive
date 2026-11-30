@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-29T22:43:43.313Z",
-  "count": 851,
+  "updatedAt": "2026-11-30T08:35:34.606Z",
+  "count": 852,
   "matched": 587,
   "replays": 281,
-  "clips": 570,
+  "clips": 571,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,19 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1DU1Qz8EKu",
+      "title": "【王语晨】花之岛（山神真的能许愿吗？）",
+      "created": 1796018314,
+      "date": "2026-11-30",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/a9b9324dce390b95eaa183d5bbc2e37822ce0697.jpg",
+      "url": "https://www.bilibili.com/video/BV1DU1Qz8EKu",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1Sq11zCEJj",
       "title": "【王语晨】20261130 直播回放",
