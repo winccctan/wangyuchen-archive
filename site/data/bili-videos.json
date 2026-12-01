@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-01T02:25:12.103Z",
-  "count": 1470,
+  "updatedAt": "2026-12-01T22:46:47.206Z",
+  "count": 1475,
   "targets": [
     {
       "mid": "2086351451",
@@ -30,6 +30,51 @@
     "2086351451:space": 2
   },
   "videos": [
+    {
+      "bvid": "BV11M1izkEu5",
+      "aid": 117711732542155,
+      "title": "【王语晨】迷失地（我是谁？我该怎么办？）",
+      "created": 1796139575,
+      "duration": 340,
+      "play": 27,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1g61izDEjQ",
+      "aid": 117711581479913,
+      "title": "【王语晨】One Life（别画地为牢啊语晨）",
+      "created": 1796137474,
+      "duration": 465,
+      "play": 126,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1ZT1qzwETA",
+      "aid": 117711296267106,
+      "title": "【王语晨】变量（这个Red Blue计划太糟糕了吧）",
+      "created": 1796132599,
+      "duration": 372,
+      "play": 182,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1HZ1izuEX4",
+      "aid": 117711195669439,
+      "title": "【王语晨】多巴胺木马",
+      "created": 1796131085,
+      "duration": 253,
+      "play": 82,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1wb1YzaEDZ",
+      "aid": 117709450840809,
+      "title": "【王语晨】4 letters long（你也太不当人了吧系统）",
+      "created": 1796104639,
+      "duration": 367,
+      "play": 251,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1Gu1dzCEXv",
       "aid": 117705961111963,

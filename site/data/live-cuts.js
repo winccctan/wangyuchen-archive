@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-01T02:22:55.262Z",
-  "count": 855,
+  "updatedAt": "2026-12-01T22:45:30.351Z",
+  "count": 860,
   "matched": 587,
   "replays": 281,
-  "clips": 574,
+  "clips": 579,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,71 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV11M1izkEu5",
+      "title": "【王语晨】迷失地（我是谁？我该怎么办？）",
+      "created": 1796139575,
+      "date": "2026-12-01",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/dbff9b3034a66586f06b5372bc404c7bbbd71b03.jpg",
+      "url": "https://www.bilibili.com/video/BV11M1izkEu5",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1g61izDEjQ",
+      "title": "【王语晨】One Life（别画地为牢啊语晨）",
+      "created": 1796137474,
+      "date": "2026-12-01",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/17430bb29e83aeb1814532b883b958f20c85c926.jpg",
+      "url": "https://www.bilibili.com/video/BV1g61izDEjQ",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1ZT1qzwETA",
+      "title": "【王语晨】变量（这个Red Blue计划太糟糕了吧）",
+      "created": 1796132599,
+      "date": "2026-12-01",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/46536df4d923d2a3692c3e65334e4cf7976dc4c1.jpg",
+      "url": "https://www.bilibili.com/video/BV1ZT1qzwETA",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1HZ1izuEX4",
+      "title": "【王语晨】多巴胺木马",
+      "created": 1796131085,
+      "date": "2026-12-01",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/bf6e1a62ce25ef0f40ac3ce46d66e2b0dae1364f.jpg",
+      "url": "https://www.bilibili.com/video/BV1HZ1izuEX4",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1wb1YzaEDZ",
+      "title": "【王语晨】4 letters long（你也太不当人了吧系统）",
+      "created": 1796104639,
+      "date": "2026-12-01",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/977071df9d1a1c271485e5e0a4af50dc64d534bb.jpg",
+      "url": "https://www.bilibili.com/video/BV1wb1YzaEDZ",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1Gu1dzCEXv",
       "title": "【王语晨】沙漏",
