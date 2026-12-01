@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-11-30T08:35:34.606Z",
-  "count": 852,
+  "updatedAt": "2026-12-01T02:22:55.262Z",
+  "count": 855,
   "matched": 587,
   "replays": 281,
-  "clips": 571,
+  "clips": 574,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,45 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1Gu1dzCEXv",
+      "title": "【王语晨】沙漏",
+      "created": 1796051451,
+      "date": "2026-11-30",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/9dc3df3e0507549a97f23b25b40baccc3589d861.jpg",
+      "url": "https://www.bilibili.com/video/BV1Gu1dzCEXv",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1k11XzHErm",
+      "title": "【王语晨】不可一世",
+      "created": 1796041258,
+      "date": "2026-11-30",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/1a4cf28e3bc69d3fe7ede9fbd01729d10c38d15f.jpg",
+      "url": "https://www.bilibili.com/video/BV1k11XzHErm",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1if1XzkE4g",
+      "title": "【王语晨】pv（芙蓉）+赤月 with刘力菲（雪天路滑，不要再跟着了）",
+      "created": 1796036038,
+      "date": "2026-11-30",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/f9808257b19070f3cdff44c35da2f51457b21450.jpg",
+      "url": "https://www.bilibili.com/video/BV1if1XzkE4g",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1DU1Qz8EKu",
       "title": "【王语晨】花之岛（山神真的能许愿吗？）",
