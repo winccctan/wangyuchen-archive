@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-01T22:45:30.351Z",
-  "count": 860,
-  "matched": 587,
-  "replays": 281,
-  "clips": 579,
+  "updatedAt": "2026-12-02T21:40:39.294Z",
+  "count": 864,
+  "matched": 589,
+  "replays": 282,
+  "clips": 582,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,62 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1BRkezQEYn",
+      "title": "【王语晨】20261202 直播回放",
+      "created": 1796225377,
+      "date": "2026-12-02",
+      "titleDate": "2026-12-02",
+      "kind": "replay",
+      "cover": "http://i1.hdslb.com/bfs/archive/91ebbd74279ea8f0d30688f147cc852d2af877b6.jpg",
+      "url": "https://www.bilibili.com/video/BV1BRkezQEYn",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1335006288292941824",
+      "liveDate": "2026-12-02"
+    },
+    {
+      "bvid": "BV1CTkizaEM5",
+      "title": "【王语晨】AKB海外姐妹团？早就不是了",
+      "created": 1796214551,
+      "date": "2026-12-02",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/b6d876537fef5c76929319f15b0429f0eaaffd75.jpg",
+      "url": "https://www.bilibili.com/video/BV1CTkizaEM5",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1333950599344754688",
+      "liveDate": "2026-11-30"
+    },
+    {
+      "bvid": "BV1b91kzKEqi",
+      "title": "【王语晨】门",
+      "created": 1796206789,
+      "date": "2026-12-02",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/4a7c78c49de79748487f6e5e81438a68cf985fe7.jpg",
+      "url": "https://www.bilibili.com/video/BV1b91kzKEqi",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1dj1rzrEza",
+      "title": "【王语晨】夜之终焉（那些阻拦你的礁石堆积在一起，有一天或许会成为岛屿）",
+      "created": 1796189169,
+      "date": "2026-12-02",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/94dc54879faa47c3ea2522b54d3cec8c9628d45c.jpg",
+      "url": "https://www.bilibili.com/video/BV1dj1rzrEza",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV11M1izkEu5",
       "title": "【王语晨】迷失地（我是谁？我该怎么办？）",
