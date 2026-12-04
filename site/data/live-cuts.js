@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-04T13:57:00.268Z",
-  "count": 868,
-  "matched": 590,
-  "replays": 282,
+  "updatedAt": "2026-12-04T23:19:20.957Z",
+  "count": 869,
+  "matched": 591,
+  "replays": 283,
   "clips": 586,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1uZkxzmEaq",
+      "title": "【王语晨】20261204 直播回放",
+      "created": 1796399269,
+      "date": "2026-12-04",
+      "titleDate": "2026-12-04",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/5f7a4bcea4cf5d340ee51c039cad459ded04a70b.jpg",
+      "url": "https://www.bilibili.com/video/BV1uZkxzmEaq",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1335735136995315712",
+      "liveDate": "2026-12-04"
+    },
     {
       "bvid": "BV16akWzoE5r",
       "title": "【王语晨】岁",
