@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-04T01:10:52.433Z",
-  "count": 866,
+  "updatedAt": "2026-12-04T13:57:00.268Z",
+  "count": 868,
   "matched": 590,
   "replays": 282,
-  "clips": 584,
+  "clips": 586,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,32 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV16akWzoE5r",
+      "title": "【王语晨】岁",
+      "created": 1796359682,
+      "date": "2026-12-04",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/91e1dba3bab9dfe936682d712196759b7a00c626.jpg",
+      "url": "https://www.bilibili.com/video/BV16akWzoE5r",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
+    {
+      "bvid": "BV1zUknzEE6U",
+      "title": "【王语晨】MC2抽奖环节",
+      "created": 1796357691,
+      "date": "2026-12-04",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/29e88580c7c210a99d43d390642499133f4602a3.jpg",
+      "url": "https://www.bilibili.com/video/BV1zUknzEE6U",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1dokCz3Ehy",
       "title": "【王语晨】有的时候不是因为想当小孩，是因为大人的衣服买不起",
