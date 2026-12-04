@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-02T21:40:39.294Z",
-  "count": 864,
-  "matched": 589,
+  "updatedAt": "2026-12-04T01:10:52.433Z",
+  "count": 866,
+  "matched": 590,
   "replays": 282,
-  "clips": 582,
+  "clips": 584,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,34 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1dokCz3Ehy",
+      "title": "【王语晨】有的时候不是因为想当小孩，是因为大人的衣服买不起",
+      "created": 1796299025,
+      "date": "2026-12-03",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/b6ee9c869bd47eb9d85e25c43111a790b78adb1b.jpg",
+      "url": "https://www.bilibili.com/video/BV1dokCz3Ehy",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1335006637879791616",
+      "liveDate": "2026-12-02"
+    },
+    {
+      "bvid": "BV1FskkzLE99",
+      "title": "【王语晨】下次旅行（我好像没有那么好，但也没有那么差，不是吗？）",
+      "created": 1796278141,
+      "date": "2026-12-03",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/9881ec66b90a35317355ba936c594d4f98b7ad55.jpg",
+      "url": "https://www.bilibili.com/video/BV1FskkzLE99",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1BRkezQEYn",
       "title": "【王语晨】20261202 直播回放",
