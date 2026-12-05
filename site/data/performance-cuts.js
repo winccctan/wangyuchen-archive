@@ -1,7 +1,7 @@
 window.PERF_CUTS = {
  "uid": 7794095795,
  "account": "GNZ48王语晨的甜橙小铺",
- "updatedAt": "2026-12-04T18:08:53.695Z",
+ "updatedAt": "2026-12-05T02:58:10.240Z",
  "cuts": [
   {
    "date": "2026-11-29",
