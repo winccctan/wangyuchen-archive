@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-04T23:19:20.957Z",
-  "count": 869,
-  "matched": 591,
+  "updatedAt": "2026-12-05T17:17:21.109Z",
+  "count": 870,
+  "matched": 592,
   "replays": 283,
-  "clips": 586,
+  "clips": 587,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1NEkYztE6b",
+      "title": "【王语晨】杨若惜！好饿！！",
+      "created": 1796471066,
+      "date": "2026-12-05",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/3c6813e7e0ac230978a86626fce89d2a6b2ac894.jpg",
+      "url": "https://www.bilibili.com/video/BV1NEkYztE6b",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1335735136995315712",
+      "liveDate": "2026-12-04"
+    },
     {
       "bvid": "BV1uZkxzmEaq",
       "title": "【王语晨】20261204 直播回放",
