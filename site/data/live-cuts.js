@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-06T13:38:10.632Z",
-  "count": 872,
-  "matched": 594,
-  "replays": 284,
+  "updatedAt": "2026-12-06T22:49:47.721Z",
+  "count": 873,
+  "matched": 595,
+  "replays": 285,
   "clips": 588,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1t1CGzVEaF",
+      "title": "【王语晨】20261206 直播回放",
+      "created": 1796577646,
+      "date": "2026-12-07",
+      "titleDate": "2026-12-06",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/b11b1e530ef62f397e776021ab92132c41ee0aaa.jpg",
+      "url": "https://www.bilibili.com/video/BV1t1CGzVEaF",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
     {
       "bvid": "BV1MnC3z6E4W",
       "title": "【王语晨】一开始没有规定好，粉丝都已经养成点业务的习惯了，这时候再一刀切，让成员夹在中间怎么办呢",
