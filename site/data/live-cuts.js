@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-06T22:49:47.721Z",
-  "count": 873,
+  "updatedAt": "2026-12-07T08:25:32.962Z",
+  "count": 874,
   "matched": 595,
   "replays": 285,
-  "clips": 588,
+  "clips": 589,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,19 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1jAkUz9E8c",
+      "title": "【王语晨】今日之星:青春的花瓣",
+      "created": 1796619760,
+      "date": "2026-12-07",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/78a33c0955535f39c38f4fdded3df9cf446376e9.jpg",
+      "url": "https://www.bilibili.com/video/BV1jAkUz9E8c",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1t1CGzVEaF",
       "title": "【王语晨】20261206 直播回放",
