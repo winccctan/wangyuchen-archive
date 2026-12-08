@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-08T02:11:59.771Z",
-  "count": 875,
-  "matched": 596,
+  "updatedAt": "2026-12-08T15:36:14.669Z",
+  "count": 877,
+  "matched": 597,
   "replays": 285,
-  "clips": 590,
+  "clips": 592,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,34 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1JzCFzZEcy",
+      "title": "【王语晨 唐果】果果向cc展示早年拉丁舞原视频（首次公开）并表示下次来她房间手把手叫cc跳",
+      "created": 1796727226,
+      "date": "2026-12-08",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/ec31352708ae35c0d7e7ac2e0c069d33d04f72e7.jpg",
+      "url": "https://www.bilibili.com/video/BV1JzCFzZEcy",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
+    {
+      "bvid": "BV1dCkZz7E1F",
+      "title": "【王语晨】pv:这样的你&击掌",
+      "created": 1796718978,
+      "date": "2026-12-08",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/3e93b06c903aea830fa1b82946e1286dc5196544.jpg",
+      "url": "https://www.bilibili.com/video/BV1dCkZz7E1F",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
+    },
     {
       "bvid": "BV1MmkQznEcs",
       "title": "【王语晨】这次定制好几件衣服都是本人自己设计的‖像我和杨若惜这种策划人才就应该被请去当幕后（有这么美的幕后吗？）",
