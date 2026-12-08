@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-07T08:25:32.962Z",
-  "count": 874,
-  "matched": 595,
+  "updatedAt": "2026-12-08T02:11:59.771Z",
+  "count": 875,
+  "matched": 596,
   "replays": 285,
-  "clips": 589,
+  "clips": 590,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1MmkQznEcs",
+      "title": "【王语晨】这次定制好几件衣服都是本人自己设计的‖像我和杨若惜这种策划人才就应该被请去当幕后（有这么美的幕后吗？）",
+      "created": 1796642122,
+      "date": "2026-12-07",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/f96ad98090418cb3b7f32c5b7fed90d0cdda9032.jpg",
+      "url": "https://www.bilibili.com/video/BV1MmkQznEcs",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
     {
       "bvid": "BV1jAkUz9E8c",
       "title": "【王语晨】今日之星:青春的花瓣",
