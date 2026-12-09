@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-08T15:36:14.669Z",
-  "count": 877,
-  "matched": 597,
+  "updatedAt": "2026-12-09T18:00:01.186Z",
+  "count": 879,
+  "matched": 599,
   "replays": 285,
-  "clips": 592,
+  "clips": 594,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1btCBzSEhc",
+      "title": "杨若惜:我要打pk了，好久没打pk了，王语晨快教教我怎么打pk。王语晨:家人们一人一个小心心过加成走起",
+      "created": 1796817279,
+      "date": "2026-12-09",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/b7aa798d50c554bc26291f7f8bcd4970e6aef0ba.jpg",
+      "url": "https://www.bilibili.com/video/BV1btCBzSEhc",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
+    {
+      "bvid": "BV17yCezpEkS",
+      "title": "【王语晨】SNH48 GROUP女团水上运动会EP03-cut",
+      "created": 1796790314,
+      "date": "2026-12-09",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/0893571dc6ea1edc9568b5279dc67bd565c25361.jpg",
+      "url": "https://www.bilibili.com/video/BV17yCezpEkS",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨官方视频cut",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
     {
       "bvid": "BV1JzCFzZEcy",
       "title": "【王语晨 唐果】果果向cc展示早年拉丁舞原视频（首次公开）并表示下次来她房间手把手叫cc跳",
