@@ -3,6 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 🔴 真机白屏自救（2026-12-09）：任何 JS 报错都顶成页面最上面一行红字（截图就能定位），
+       同时给 /track 发一条 js:err。平时完全不可见、不占位、不改样式。ES5 写法，兼容老 iOS。 -->
+  <script>
+  (function () {
+    var shown = 0;
+    function ver() {
+      var s = document.querySelector('script[src*="demo-features.js"]');
+      var m = s && /v=([A-Za-z0-9]+)/.exec(s.src);
+      return m ? m[1] : '?';
+    }
+    function bar(t) {
+      if (shown++ > 4) return;
+      try {
+        var d = document.getElementById('__errbar');
+        if (!d) {
+          d = document.createElement('div');
+          d.id = '__errbar';
+          d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#c62828;color:#fff;'
+            + 'font:12px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;padding:6px 10px;'
+            + 'max-height:45vh;overflow:auto;white-space:pre-wrap';
+          (document.body || document.documentElement).appendChild(d);
+        }
+        d.textContent += (d.textContent ? '\n' : '') + t;
+      } catch (e) {}
+    }
+    function report(ev) {
+      try { if (navigator.sendBeacon) navigator.sendBeacon('/track?e=' + ev); } catch (e) {}
+    }
+    function watch() {
+      window.addEventListener('error', function (e) {
+        var f = (e && e.filename) ? String(e.filename).split('/').pop() : '';
+        bar('[JS] ' + ((e && e.message) || '资源加载失败')
+          + (f ? ' @ ' + f + ':' + (e.lineno || 0) + ':' + (e.colno || 0) : '')
+          + '  v=' + ver());
+        report('js:err');
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason;
+        bar('[Promise] ' + ((r && (r.message || r)) || 'unknown') + '  v=' + ver());
+        report('js:err');
+      });
+      // 兜底：3 秒后首屏仍然是空的 ⇒ 直接说明「app.js 没跑起来」，省得瞎猜
+      setTimeout(function () {
+        try {
+          var m = document.getElementById('panel-messages');
+          if (m && !m.children.length) bar('[空白] 首屏没渲染出来（app.js 没执行或报错）  v=' + ver());
+        } catch (e) {}
+      }, 3000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+    else watch();
+  })();
+  </script>
   <title>王语晨 · 补档站</title>
   <meta name="description" content="王语晨（GNZ48 TEAM NIII）口袋发言 / 直播 / 公演 / 行程补档存档站。" />
   <!-- 分享卡片：og.png 是 1200×630 静态图（无真人数据），改图后记得 bump ?v= 否则平台一直用旧缓存 -->
@@ -127,7 +180,7 @@
   <script src="./js/music-works.js?v=20261014a34"></script>
   <script src="./js/schedule.js?v=20261116a30"></script>
   <script src="./js/theater-schedule.js?v=20261116a30"></script>
-  <script src="./js/bili-cuts.js?v=1796091912161"></script>
+  <script src="./js/bili-cuts.js?v=1796091912160"></script>
   <script src="./vendor/hls.min.js?v=20260926a28"></script>
   <script src="./js/app.js?v=20261027a57"></script>
   <script src="./js/her-album.js?v=20261014a39"></script>
