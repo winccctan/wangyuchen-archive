@@ -1334,9 +1334,18 @@ const LIST_FIRST = 48;
 const LIST_STEP = 60;
 let liveShowN = LIST_FIRST;
 let perfShowN = LIST_FIRST;
-function moreBtn(key, shown, total) {
+// 切片列表按「天」分批：一天就是一个 .pc-group，直播切片 526 条 / 公演 cut 432 条，
+// 一次性全铺同样会把 iOS 撑崩（实测公演 cut 页 65,244px 高、4499 个节点）。
+const CUT_GROUPS_FIRST = 8;
+const CUT_GROUPS_STEP = 12;
+let liveCutGroupsN = CUT_GROUPS_FIRST;
+let perfCutGroupsN = CUT_GROUPS_FIRST;
+// 当前渲染出来的分组 id（按顺序）：从卡片点「🎬 N 切片」跳过去时，若目标在其后会先把它展开
+let lastLiveCutIds = [];
+let lastPerfCutIds = [];
+function moreBtn(key, shown, total, unit) {
   if (shown >= total) return '';
-  return `<button class="more-btn" type="button" data-more="${key}">显示更多 · 还有 ${total - shown} 条</button>`;
+  return `<button class="more-btn" type="button" data-more="${key}">显示更多 · 还有 ${total - shown} ${unit || '条'}</button>`;
 }
 function bindMore(box, key, rerender, bump) {
   const b = box.querySelector('[data-more="' + key + '"]');
@@ -3610,7 +3619,11 @@ function renderPerfSub() {
   const box = $('#perfSub');
   if (!box) return;
   syncToolbarSearch();   // 曲目子标签要隐掉顶部搜索框（见 syncToolbarSearch 注释）
-  if (state.perfSub === 'cuts') { box.innerHTML = renderPerfCuts(state.query); return; }
+  if (state.perfSub === 'cuts') {
+    box.innerHTML = renderPerfCuts(state.query);
+    bindMore(box, 'perfcuts', () => renderPerfSub(), () => { perfCutGroupsN += CUT_GROUPS_STEP; });
+    return;
+  }
   if (state.perfSub === 'songs') {
     // 🔴 曲目页只用面板内那个搜索框（`搜曲目 / 拼音`）：
     //    顶部搜索框在这里被隐藏，且曲目列表**不吃 state.query**（传 ''），
@@ -3788,8 +3801,12 @@ function renderPerfCuts(query) {
   const nBl = list.filter((c) => c.src === 'bl').length;
   const nWb = list.length - nBl;
   let html = `<div class="pc-note">B 站 ${nBl} 条（整场个人 cut）+ 微博 ${nWb} 条（应援会，按单曲切），按日期混排 · 角标区分来源</div>`;
-  order.forEach((date) => {
+  if (perfCutGroupsN > order.length) perfCutGroupsN = order.length;   // 收敛
+  lastPerfCutIds = [];
+  // 只铺前 perfCutGroupsN 天（432 条一次全铺 = 4499 节点 / 65,244px，iOS 会崩）
+  order.slice(0, perfCutGroupsN).forEach((date) => {
     const arr = groups[date];
+    lastPerfCutIds.push('pc-group-' + date);
     html += `<section class="pc-group" id="pc-group-${escapeHtml(date)}">`
       + `<h2 class="pc-group-h"><span class="ym">${escapeHtml(date)}</span>`
       + `<span class="n">${arr.length} 条</span></h2>`
@@ -3807,14 +3824,19 @@ function renderPerfCuts(query) {
     });
     html += '</div></section>';
   });
-  return html;
+  return html + moreBtn('perfcuts', Math.min(perfCutGroupsN, order.length), order.length, '天');
 }
 
 function gotoPerfCuts(date) {
   state.perfSub = 'cuts';
+  const gid = 'pc-group-' + date;
+  // 目标那天可能还在「显示更多」后面没渲染：先把已显示天数提到它，否则跳过去是一片空白
+  if (!lastPerfCutIds.length) { try { renderPerfCuts(''); } catch (_) {} }
+  const i = lastPerfCutIds.indexOf(gid);
+  if (i >= 0 && i + 1 > perfCutGroupsN) perfCutGroupsN = i + 1;
   switchTab('performances');
   setTimeout(() => {
-    const el = document.getElementById('pc-group-' + date);
+    const el = document.getElementById(gid);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 60);
 }
@@ -4369,7 +4391,11 @@ function renderLive() {
 function renderLiveSub() {
   const box = $('#liveSub');
   if (!box) return;
-  if (state.liveSub === 'cuts') { box.innerHTML = renderLiveCuts(); return; }
+  if (state.liveSub === 'cuts') {
+    box.innerHTML = renderLiveCuts();
+    bindMore(box, 'livecuts', () => renderLiveSub(), () => { liveCutGroupsN += CUT_GROUPS_STEP; });
+    return;
+  }
   // 直播回放（原 renderLive 内容）
   let list = DATA.live;
   if (state.query) list = list.filter((m) =>
@@ -4422,8 +4448,11 @@ function renderLiveCuts() {
     g.items.push(c);
   });
   const list = [...groups.values()].sort((a, b) => String(b.day).localeCompare(String(a.day)));
+  if (liveCutGroupsN > list.length) liveCutGroupsN = list.length;   // 收敛
   let html = '';
-  list.forEach((g) => {
+  lastLiveCutIds = [];
+  // 只铺前 liveCutGroupsN 天：526 条一次全铺在 iOS 上同样会把网页进程撑崩
+  list.slice(0, liveCutGroupsN).forEach((g) => {
     // 组内：回放排最前，其余（切片）按发布时间正序
     const arr = g.items.slice().sort((a, b) =>
       (a.kind === 'replay' ? 0 : 1) - (b.kind === 'replay' ? 0 : 1) || a.created - b.created);
@@ -4433,6 +4462,7 @@ function renderLiveCuts() {
     if (nCut) parts.push(`切片 ${nCut}`);
     if (nReplay) parts.push(`回放 ${nReplay}`);   // 仅「直播cut」合集内混入的电台回放会走到这
     const gid = 'lc-group-' + (g.live ? 'live-' + g.liveId : 'day-' + g.day);
+    lastLiveCutIds.push(gid);
     html += `<section class="pc-group" id="${escapeHtml(gid)}">`
       + `<h2 class="pc-group-h"><span class="ym">${escapeHtml(g.day)}</span>`
       + (g.live ? '' : '<span class="pub">未对上直播 · 按发布日</span>')
@@ -4453,7 +4483,7 @@ function renderLiveCuts() {
     });
     html += '</div></section>';
   });
-  return html;
+  return html + moreBtn('livecuts', Math.min(liveCutGroupsN, list.length), list.length, '天');
 }
 
 // 从直播回放卡片的「🎬 N 切片」跳到切片栏对应的那一场（按 liveId 定位，不依赖日期）
