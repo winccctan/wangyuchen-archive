@@ -1324,6 +1324,31 @@ function hideBusy() {
   if (el) el.hidden = true;
 }
 
+/* ---------------- 长列表分批（2026-12-09） ----------------
+ * 🔴 iOS 上一次渲染 900+ 张卡片（直播回放）/ 300+（公演回放）会把网页进程直接撑崩：
+ *    Safari 跳系统页「" idol.wyc0518.cc " 重复出现问题」，连白屏和报错都没有。
+ *    桌面 Chrome 内存充足，永远测不出来 —— 所以必须按手机的量来设计。
+ * 做法：首批只渲染 LIST_FIRST 条，底部留一个「显示更多」，点一次多 LIST_STEP 条。
+ * 切 tab 不重置（用户翻到哪算哪），数据/筛选变短时自动收敛。 */
+const LIST_FIRST = 48;
+const LIST_STEP = 60;
+let liveShowN = LIST_FIRST;
+let perfShowN = LIST_FIRST;
+function moreBtn(key, shown, total) {
+  if (shown >= total) return '';
+  return `<button class="more-btn" type="button" data-more="${key}">显示更多 · 还有 ${total - shown} 条</button>`;
+}
+function bindMore(box, key, rerender, bump) {
+  const b = box.querySelector('[data-more="' + key + '"]');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    const y = window.scrollY;   // 重渲会把高度瞬间清空，先把视野位置记下来，渲染完放回去
+    bump();
+    rerender();
+    window.scrollTo(0, y);
+  });
+}
+
 function renderAll() {
   if (state.tab === 'messages') renderMessages();
   else if (state.tab === 'live') renderLive();
@@ -3638,13 +3663,17 @@ function renderPerfSub() {
       win = [Math.max(0, j - W), Math.min(list.length, j + W + 1)];
     }
   }
-  const shown = win ? list.slice(win[0], win[1]) : list;
+  const shown = win ? list.slice(win[0], win[1]) : list.slice(0, Math.min(perfShowN, list.length));
+  if (perfShowN > list.length) perfShowN = list.length;
   const head = win
     ? `<div class="filter-note perf-jumpnote">🎯 已定位到这一场 · 显示第 ${win[0] + 1}–${win[1]} 场（共 ${list.length} 场）`
       + '<button class="perf-showall" type="button" id="perfShowAll">显示全部</button></div>'
     : filterNote(list.length);
   box.innerHTML = head +
-    `<div class="card-grid">${shown.map((m) => renderCard(m, 'stime')).join('')}</div>`;
+    `<div class="card-grid">${shown.map((m) => renderCard(m, 'stime')).join('')}</div>` +
+    (win ? '' : moreBtn('perf', shown.length, list.length));
+  // 手机上「显示全部」（从曲目跳过来时）同样会一次渲染 300 张卡 → 也走分批
+  bindMore(box, 'perf', renderPerfSub, () => { perfShowN += LIST_STEP; });
   // 每场下方挂上该场唱过的曲目（数据 js/songs.js → window.__SONGS__.byLive）
   perfSongTags(box);
   const sa = box.querySelector('#perfShowAll');
@@ -4366,8 +4395,12 @@ function renderLiveSub() {
     // 用 liveId 定位（而不是日期）：切片发布日不等于直播日，按日期跳转会跳错组
     return c ? { ...p, _liveCutCount: c.n, _liveCutId: String(p.liveId) } : p;
   });
+  if (liveShowN > list2.length) liveShowN = list2.length;   // 数据/筛选变短 → 收敛
+  const shownLive = list2.slice(0, liveShowN);
   box.innerHTML = filterNote(list2.length) +
-    `<div class="card-grid">${list2.map((m) => renderCard(m, 'ctime')).join('')}</div>`;
+    `<div class="card-grid">${shownLive.map((m) => renderCard(m, 'ctime')).join('')}</div>` +
+    moreBtn('live', shownLive.length, list2.length);
+  bindMore(box, 'live', renderLiveSub, () => { liveShowN += LIST_STEP; });
 }
 
 // 直播切片 / 直播回放列表：按【标题日期优先、否则发布时间】分天倒序，

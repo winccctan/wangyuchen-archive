@@ -724,3 +724,22 @@ body {
 @media (max-width: 767px) {
   input:focus, textarea:focus { font-size: 16px !important; }
 }
+
+/* 长列表「显示更多」（2026-12-09）：手机上一次性渲染上千张卡会把 iOS 网页进程撑崩，
+   改成首批 48 条 + 底部按钮。样式跟站点主色一致，整宽、好按。 */
+.more-btn {
+  display: block;
+  width: calc(100% - 32px);
+  max-width: 928px;
+  margin: 18px auto 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--primary-dark);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.more-btn:active { background: var(--primary-soft); }
