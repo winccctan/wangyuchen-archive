@@ -375,7 +375,13 @@ function applyFreshPolicy(res, url) {
   }
   if (!isHtml && !isData) return res;
   const headers = new Headers(res.headers);
-  headers.set('Cache-Control', 'no-cache, must-revalidate');
+  // 🔴 HTML 用 no-store（2026-12-09）：站长要求「统一链接就是 idol.wyc0518.cc，
+  //    不许让人加 ?v= 才看到新版」。no-cache 只是「可存但必须校验」，一旦校验请求
+  //    超时/弱网，浏览器和 CF 边缘都可能把旧页面拿出来（手机上表现为「改了没变」）；
+  //    no-store 让任何环节都不存 HTML，裸链接每次都是当前版本。
+  //    HTML 只有几 KB，多回一次源换「永远不会有旧页面」值得。
+  //    数据文件仍用 no-cache：它们要配合 ?v= 走长缓存，不能一刀切成 no-store。
+  headers.set('Cache-Control', isHtml ? 'no-store, must-revalidate' : 'no-cache, must-revalidate');
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
