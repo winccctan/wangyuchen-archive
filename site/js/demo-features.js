@@ -607,12 +607,20 @@
   }
 
   /** 把页面上的收藏按钮状态与数据对齐 */
+  /* 收藏按钮的星标同步。
+     🔴 2026-12-09 站长报「手机上切 tab 打不开页面」= 这里死循环：
+        decorate() 由 body 的 MutationObserver 触发，而下面无条件写 textContent
+        ⇒ 每次都「删掉旧 ★ + 插入新 ☆」两条 childList mutation ⇒ 又触发 observer
+        ⇒ 每 120ms 一轮，847 张直播卡 / 1100 张公演卡全命中，手机直接卡死。
+        所以：值没变就**一个字节都不动**（写成同值也会产生 mutation，必须比完再写）。 */
   function syncFavButtons() {
     $$('.dm-fav').forEach((b) => {
       const on = isFav(b.dataset.k);
       b.classList.toggle('on', on);
-      b.textContent = on ? '★' : '☆';
-      b.title = on ? '取消收藏' : '收藏';
+      const star = on ? '★' : '☆';
+      if (b.textContent !== star) b.textContent = star;
+      const tip = on ? '取消收藏' : '收藏';
+      if (b.getAttribute('title') !== tip) b.title = tip;
     });
   }
 
