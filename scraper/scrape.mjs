@@ -64,6 +64,7 @@ async function scrapeMessages() {
   let oldestTs = Infinity;
 
   console.log('[抓取] 口袋发言 ...');
+  try {
   while (pages < MAX_PAGES) {
     const { messages, nextTime: nt } = await fetchMessagePage({
       serverId: MEMBER.serverId,
@@ -90,6 +91,12 @@ async function scrapeMessages() {
     if (!nt || nt === 0) break;
     nextTime = nt;
     await sleep(300);
+  }
+  } catch (e) {
+    /* token 失效 / 接口异常：绝不覆盖已有发言，只把问题喊出来（红字进 Actions 摘要） */
+    console.error(`::error title=口袋 token 失效::${e.message}`);
+    console.warn(`[中止] 口袋发言：${e.message}（本轮不写文件，已有 ${existing.length} 条保持不动）`);
+    return existing;
   }
   const list = [...merged.values()].sort((a, b) => b.msgTime - a.msgTime);
   console.log(`[完成] 口袋发言：共 ${list.length} 条（本次新增 ${total - existing.length >= 0 ? list.length - existing.length : 0}）`);

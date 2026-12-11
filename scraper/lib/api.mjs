@@ -137,7 +137,17 @@ export async function postJson(path, body, { token, retries = 5 } = {}) {
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      return await postJsonOnce(path, body, { token });
+      const d = await postJsonOnce(path, body, { token });
+      /* 🔴 口袋 token 失效时接口返回 {status:401004, success:false, message:'非法授权'}，
+         老逻辑把它当「内容为空」静默放过：发言 / 她的公演记录一条不涨，CI 却全绿，
+         结果站点「断更」好几天都没人发现（2026-12-05 → 12-11 事故）。
+         这里显式抛错，交给上层打 ::error:: 注解，红字直接出现在 Actions 里。 */
+      if (d && d.success === false && Number(d.status) === 401004) {
+        const err = new Error('401004 非法授权：POCKET48_TOKEN 已失效（需要重新登录口袋48 换新 token）');
+        err.tokenExpired = true;
+        throw err;
+      }
+      return d;
     } catch (e) {
       lastErr = e;
       const msg = String((e && e.message) || e);
