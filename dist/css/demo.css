@@ -1798,3 +1798,44 @@ body[data-skin] .site-header {
 
 .ms-acts .ms-btn { flex: 1 1 0; }
 .ms-btn:disabled { opacity: .55; cursor: default; }
+
+
+/* ===== ㉒ 「云养面包」入口（a60）：header 右上角第二枚圆钮 =====
+   - 位置：挤在 🎨（.skin-fab, right:10）左边，同一行，不占额外高度；
+   - 造型：面包的大头贴纸（assets/cat-head.png，144px 供 3x 屏），白底圆钮跟 🎨 同款；
+   - 行为：整钮是个 <a>，点开跳 pet.wyc0518.cc（新标签页，补档站这边不丢当前浏览位置）。 */
+/* ⚠️ 用 absolute 挂在 .site-header 上（不是 fixed）：滚动时它会跟着顶栏一起滚走，
+   不会像 🎨 那样一直浮在正文右上角挡字。滚动到 0 时两者是同一行（top 8 vs 🎨 的 10）。 */
+.site-header { position: relative; }
+.pet-fab {
+  position: absolute; top: 8px; right: 56px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%; padding: 0; display: block;
+  overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .14);
+  -webkit-tap-highlight-color: transparent;
+}
+.pet-fab img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  transform-origin: 50% 88%;   /* 支点靠下：弹起来像从桌面蹦一下，不是整块平移 */
+  will-change: transform;
+  animation: pet-bob 2.6s ease-in-out infinite;
+}
+/* 一整套「蹦一下 → 落地压扁 → 回弹站直」，每 2.6s 一轮，中间大部分时间静止，不吵 */
+@keyframes pet-bob {
+  0%, 62%   { transform: translateY(0)     scale(1, 1); }
+  70%       { transform: translateY(-2px)  scale(.98, 1.03); }
+  78%       { transform: translateY(0)     scale(1.04, .94); }
+  85%       { transform: translateY(0)     scale(.995, 1.01); }
+  92%, 100% { transform: translateY(0)     scale(1, 1); }
+}
+.pet-fab:active { transform: scale(.94); }
+
+/* 系统开了「减少动态效果」：动画全停，只留静图（这是无障碍硬要求，别删） */
+@media (prefers-reduced-motion: reduce) {
+  .pet-fab img { animation: none; }
+}
+@media (max-width: 360px) {
+  .pet-fab { right: 54px; width: 42px; height: 42px; top: 9px; }
+}

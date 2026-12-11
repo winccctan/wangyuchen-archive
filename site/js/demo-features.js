@@ -4234,11 +4234,38 @@
       window.open(cur.url, '_blank');
     }
   };
+  /* =====================================================================
+     功能 ㉒ 「云养面包」入口（a60）
+     站长 2026-12-11：把 pet.wyc0518.cc（面包的房间：逗猫棒/喂食/撸猫）
+     挂到补档站上，点击就跳过去；图标要「大头可爱、大头吐舌头」那种。
+     - 位置选在 header 右上角、🎨（.skin-fab, right:10）左边的圆钮：
+       首屏第一眼就能看到，且**不占任何额外高度**（不用再加一条横幅把内容往下挤）。
+     - 图标 = assets/cat-head.png（144px 供 3x 屏，q 版大头吐舌头贴纸，透明底抠图）。
+     - 新标签页打开：补档站这边不丢当前浏览位置（微信里等同当前页跳转，返回键能回来）。
+     - ⚠️ 用 position:absolute 挂 .site-header（不是 fixed），滚动时跟着顶栏一起滚走，
+       否则会一直浮在正文右上角挡字（见 demo.css 的 .pet-fab 注释）。
+     ===================================================================== */
+  const PET_URL = 'https://pet.wyc0518.cc/';
+  function injectPetEntry() {
+    if (document.getElementById('petFab')) return;
+    const a = document.createElement('a');
+    a.id = 'petFab';
+    a.className = 'pet-fab';
+    a.href = PET_URL;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.title = '云养面包：面包在自己的房间等你（逗猫棒 / 喂食 / 撸猫）';
+    a.setAttribute('aria-label', '云养面包：去面包的房间');
+    a.innerHTML = '<img src="./assets/cat-head.png" alt="面包" width="144" height="144" decoding="async">';
+    document.body.appendChild(a);
+  }
+
   function boot() {
     injectToolbar();
     injectCalendar();
     injectChips();
     injectSkin();
+    injectPetEntry();   // ㉒ 云养面包入口（header 右上角，🎨 左边）
     buildHisDropdown();
     injectBlindBox();
     syncChipsTab();

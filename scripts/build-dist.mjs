@@ -70,6 +70,7 @@ const files = [
   'assets/member-gs4.jpg',    // 2026 官网公式照 3
   'assets/avatar.png',        // 头部头像（透明底抠图）
   'assets/avatar-round.png',  // 网站图标 / apple-touch-icon
+  'assets/cat-head.png',     // ⑳ 云养面包入口图标（q 版大头吐舌头，透明底 PNG）
   'data/meta.json', // 仅 0.5KB：前端用它取数据版本号，决定是否复用缓存的大文件
   'data/archive.js',
   'data/social-media.js', // 社媒美图（小号 @忘记自己是鱼_ 本人媒体帖），前端经 Worker 图片代理取图
