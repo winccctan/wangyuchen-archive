@@ -254,7 +254,7 @@ function render(d) {
     ? d.country48.map(c => '<tr><td>' + c.name + '</td><td class="n">' + c.today + '</td><td class="n">' + c.d7 + '</td></tr>').join('')
     : '<tr><td colspan="3" class="dim">暂无记录（姊妹站国家分布 2026-10-15 起启用）</td></tr>';
   // 各页面的访客来自哪里（2026-10-25）：一行一个「页面 × 国家」，页面列用 rowspan 合并
-  const PG_NAME = { members: '成员档案 /', gift: '红蓝歌会 /gift', mvp: 'MVP /mvp', pai: '竞价明细 pai.wyc0518.cc', cut: '切片 · 字幕 /cut', ticket: '电子票根 ticket.wyc0518.cc', annual: '门票年报 /ticket-annual' };
+  const PG_NAME = { members: '成员档案 /', gift: '红蓝歌会 /gift', mvp: 'MVP /mvp', pai: '竞价明细 pai.wyc0518.cc', cut: '切片 · 字幕 /cut', ticket: '电子票根 ticket.wyc0518.cc', annual: '门票年报 /ticket-annual', annualinnov: '创新年报 /annual-innov', annualgnz: '全团图鉴 /annual-gnz' };
   let pageCtryRows48 = '';
   (d.pageCountries48 || []).forEach((p) => {
     const nm = PG_NAME[p.page] || p.page;
