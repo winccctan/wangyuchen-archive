@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-09T18:00:01.186Z",
-  "count": 879,
-  "matched": 599,
-  "replays": 285,
-  "clips": 594,
+  "updatedAt": "2026-12-11T05:57:18.862Z",
+  "count": 882,
+  "matched": 600,
+  "replays": 286,
+  "clips": 596,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,47 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1k8CnzsExz",
+      "title": "【王语晨】20261211 直播回放",
+      "created": 1796926124,
+      "date": "2026-12-11",
+      "titleDate": "2026-12-11",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/f5773b312eb841b61e1051f170d0d391c8c80055.jpg",
+      "url": "https://www.bilibili.com/video/BV1k8CnzsExz",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1337938847314284544",
+      "liveDate": "2026-12-11"
+    },
+    {
+      "bvid": "BV1BYCEzyEXd",
+      "title": "【王语晨】20261210 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1796908530,
+      "date": "2026-12-10",
+      "titleDate": "2026-12-10",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/fe345578ae95823e9b55a7077f415f653b4e3081.jpg",
+      "url": "https://www.bilibili.com/video/BV1BYCEzyEXd",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
+    {
+      "bvid": "BV1BaCjzqEjT",
+      "title": "【王语晨】最近几年过年回家妈妈才开始频繁走亲戚，觉得女儿有出息了，自己也会多发点压岁钱显得妈妈有面子",
+      "created": 1796895862,
+      "date": "2026-12-10",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/575e96406c0117b8d5737d9c559e7f3df8680276.jpg",
+      "url": "https://www.bilibili.com/video/BV1BaCjzqEjT",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut"
+    },
     {
       "bvid": "BV1btCBzSEhc",
       "title": "杨若惜:我要打pk了，好久没打pk了，王语晨快教教我怎么打pk。王语晨:家人们一人一个小心心过加成走起",
