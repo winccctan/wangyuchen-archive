@@ -43,7 +43,12 @@ while (pages < MAX_PAGES) {
   let d;
   try {
     d = await postJson(LIST_PATH, { extMsgType: 'OPEN_LIVE', roomId: '', ownerId: String(MEMBER.userId), nextTime: Number(nextTime) || 0 }, { token: POCKET48_TOKEN });
-  } catch (e) { console.warn(`[列表] 请求失败：${e.message}`); break; }
+  } catch (e) {
+    /* token 失效 = 这条链路彻底断（她的公演记录一涨不动 ⇒ 公演列表停更），必须报红而不是只 warn */
+    if (e.tokenExpired) console.error(`::error title=口袋 token 失效::她的公演记录抓不到：${e.message}`);
+    console.warn(`[列表] 请求失败：${e.message}`);
+    break;
+  }
   const c = d?.content || {};
   const list = c.message || [];
   if (!list.length) break;
