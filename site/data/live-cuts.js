@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-11T05:57:18.862Z",
-  "count": 882,
-  "matched": 600,
-  "replays": 286,
-  "clips": 596,
+  "updatedAt": "2026-12-12T01:36:15.039Z",
+  "count": 885,
+  "matched": 602,
+  "replays": 287,
+  "clips": 598,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,49 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1PDCdzZE4Q",
+      "title": "【王语晨】20261212 直播回放",
+      "created": 1797007827,
+      "date": "2026-12-12",
+      "titleDate": "2026-12-12",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/9a3bafd39a62509f5a04b7c9446ed299a45049eb.jpg",
+      "url": "https://www.bilibili.com/video/BV1PDCdzZE4Q",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1338297751336456192",
+      "liveDate": "2026-12-11"
+    },
+    {
+      "bvid": "BV1QWC4zXEAN",
+      "title": "【王语晨】20261211 GNZ48 Team Z《Zenith ·穹顶之上》公演cut",
+      "created": 1796994697,
+      "date": "2026-12-11",
+      "titleDate": "2026-12-11",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/a2ef4f1b2c38ca981c2bb72725e673d1ec0ab0cf.jpg",
+      "url": "https://www.bilibili.com/video/BV1QWC4zXEAN",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
+    {
+      "bvid": "BV17YCtziEbu",
+      "title": "【王语晨】诶我忘记什么了？我忘记我忘记什么了😭",
+      "created": 1796982135,
+      "date": "2026-12-11",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/1b8209eb55f7c4505e308899b422b1743e20e13f.jpg",
+      "url": "https://www.bilibili.com/video/BV17YCtziEbu",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1337938847314284544",
+      "liveDate": "2026-12-11"
+    },
     {
       "bvid": "BV1k8CnzsExz",
       "title": "【王语晨】20261211 直播回放",
